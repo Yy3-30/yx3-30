@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>企业名称 - 专业服务提供商</title>
+    <title>闫旭+AI</title>
     <style>
         * {
             margin: 0;
@@ -11,136 +11,310 @@
             box-sizing: border-box;
             font-family: "Microsoft YaHei", sans-serif;
         }
-
+        /* 全局滚动平滑 */
+        html {
+            scroll-behavior: smooth;
+        }
         body {
-            /* 紫色渐变背景，干净高级 */
-            background: linear-gradient(135deg, #7E57C2, #673AB7);
-            color: white;
-            min-height: 100vh;
-            line-height: 1.6;
+            background: #050508;
+            color: #fff;
+            overflow-x: hidden;
         }
-
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 60px 20px;
+        /* 顶部大字标题 */
+        .top-name {
+            font-size: 90px;
+            font-weight: 900;
             text-align: center;
+            padding-top: 140px;
+            background: linear-gradient(90deg, #a78bfa, #22d3ee);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 8px;
         }
-
-        .title {
-            font-size: 42px;
-            margin-bottom: 20px;
-            font-weight: bold;
-        }
-
-        .desc {
-            font-size: 18px;
-            max-width: 700px;
-            margin: 0 auto 50px;
-            opacity: 0.95;
-        }
-
-        .section {
-            margin: 60px 0;
-        }
-
-        .section-title {
-            font-size: 26px;
-            margin-bottom: 30px;
-            position: relative;
-            display: inline-block;
-        }
-
-        .section-title::after {
-            content: "";
-            width: 60px;
-            height: 3px;
-            background: white;
-            position: absolute;
-            bottom: -8px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        .services {
+        /* 导航栏 */
+        nav {
+            position: fixed;
+            width: 100%;
+            padding: 22px 8%;
             display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5,5,8,0.85);
+            backdrop-filter: blur(12px);
+            z-index: 999;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #6366f1, #22d3ee);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links a {
+            color: #ddd;
+            text-decoration: none;
+            margin-left: 35px;
+            font-size: 16px;
+            transition: 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: #22d3ee;
+        }
+        /* 首屏英雄区 */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: radial-gradient(circle at center, #101020 0%, #050508 70%);
+        }
+        .hero h1 {
+            font-size: 62px;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #a78bfa, #22d3ee);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+        .hero p {
+            font-size: 19px;
+            color: #b4b4c8;
+            max-width: 650px;
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+        .btn-group {
+            display: flex;
+            gap: 22px;
+        }
+        .btn {
+            padding: 16px 38px;
+            border-radius: 50px;
+            font-size: 17px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .btn-primary {
+            background: linear-gradient(90deg, #6366f1, #22d3ee);
+            color: white;
+            box-shadow: 0 0 25px rgba(99,102,241,0.35);
+        }
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 35px rgba(99,102,241,0.5);
+        }
+        .btn-outline {
+            border: 1px solid #6366f1;
+            color: #22d3ee;
+            background: transparent;
+        }
+        .btn-outline:hover {
+            background: rgba(99,102,241,0.15);
+            transform: translateY(-4px);
+        }
+        /* 通用区块样式 */
+        section {
+            padding: 120px 8%;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+        .section-title h2 {
+            font-size: 40px;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #a78bfa, #22d3ee);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .section-title p {
+            color: #999;
+            font-size: 17px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        /* 卡片展示区 */
+        .card-wrap {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 30px;
         }
-
-        .service-item {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 30px 20px;
+        .card {
+            background: rgba(20,20,35,0.6);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 35px 28px;
+            transition: 0.3s ease;
+            backdrop-filter: blur(6px);
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #6366f1;
+            box-shadow: 0 12px 40px rgba(99,102,241,0.18);
+        }
+        .card h3 {
+            font-size: 23px;
+            margin: 18px 0 14px;
+            color: #fff;
+        }
+        .card p {
+            color: #b0b0c8;
+            line-height: 1.7;
+        }
+        .icon-box {
+            width: 55px;
+            height: 55px;
             border-radius: 12px;
-            width: 280px;
-            backdrop-filter: blur(10px);
+            background: linear-gradient(90deg, #6366f1, #22d3ee);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
         }
-
-        .service-item h3 {
-            font-size: 20px;
-            margin-bottom: 10px;
-        }
-
-        .contact {
-            font-size: 18px;
-            margin-top: 20px;
-        }
-
-        .contact p {
-            margin: 8px 0;
-        }
-
+        /* 底部 */
         footer {
-            margin-top: 80px;
-            opacity: 0.8;
-            font-size: 14px;
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            color: #777;
+        }
+        /* 适配手机 */
+        @media (max-width:768px) {
+            .nav-links {
+                display: none;
+            }
+            .top-name {
+                font-size: 52px;
+                letter-spacing: 4px;
+            }
+            .hero h1 {
+                font-size: 40px;
+            }
+            .btn-group {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
         }
     </style>
 </head>
 <body>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="logo">StarWeb</div>
+        <div class="nav-links">
+            <a href=" ">首页</a >
+            <a href="#feature">优势</a >
+            <a href="#about">关于</a >
+            <a href="#contact">联系</a >
+        </div>
+    </nav>
 
-    <div class="container">
-        <!-- 头部 -->
-        <h1 class="title">XX 科技有限公司</h1>
-        <p class="desc">
-            专注于为企业提供专业、高效、可靠的解决方案，
-            以创新技术与优质服务，助力企业快速发展。
-        </p>
+    <!-- 页面最顶部超大字体：我是闫旭 -->
+    <div class="top-name">我是闫旭</div>
 
-        <!-- 服务介绍 -->
-        <div class="section">
-            <h2 class="section-title">核心服务</h2>
-            <div class="services">
-                <div class="service-item">
-                    <h3>企业官网建设</h3>
-                    <p>定制化官网设计，简洁大气，适配多终端展示</p>
-                </div>
-                <div class="service-item">
-                    <h3>品牌宣传策划</h3>
-                    <p>专业品牌定位，提升企业形象与市场影响力</p>
-                </div>
-                <div class="service-item">
-                    <h3>技术咨询服务</h3>
-                    <p>一对一技术支持，解决企业各类技术难题</p>
-                </div>
+    <!-- 首屏 -->
+    <section class="hero" id="home">
+        <h1>打造极致视觉体验<br>高端定制网站方案</h1>
+        <p>前沿UI设计、流畅动画交互、全端自适应适配，一站式搭建属于你的顶级线上展示平台，稳定、高速、高颜值</p >
+        <div class="btn-group">
+            <a href="#feature" class="btn btn-primary">查看功能</a >
+            <a href="#contact" class="btn btn-outline">联系沟通</a >
+        </div>
+    </section>
+
+    <!-- 优势卡片区 -->
+    <section id="feature">
+        <div class="section-title">
+            <h2>核心优势</h2>
+            <p>多项硬核能力支撑高品质网站运行</p >
+        </div>
+        <div class="card-wrap">
+            <div class="card">
+                <div class="icon-box">⚡</div>
+                <h3>极速加载</h3>
+                <p>轻量化代码架构，无冗余插件，打开速度拉满，弱网络环境也流畅运行</p >
+            </div>
+            <div class="card">
+                <div class="icon-box">🎨</div>
+                <h3>顶级视觉</h3>
+                <p>渐变光影、毛玻璃、悬浮动效，时下流行高端暗色美学，质感拉满</p >
+            </div>
+            <div class="card">
+                <div class="icon-box">📱</div>
+                <h3>全端适配</h3>
+                <p>电脑、平板、手机自动适配布局，任何设备浏览样式完美不变形</p >
+            </div>
+            <div class="card">
+                <div class="icon-box">🔒</div>
+                <h3>稳定安全</h3>
+                <p>静态页面无后台漏洞风险，GitHub免费托管，常年稳定在线</p >
+            </div>
+            <div class="card">
+                <div class="icon-box">✨</div>
+                <h3>自定义极强</h3>
+                <p>颜色、文字、模块、图片全部可自行修改，想改成什么风格都可以</p >
+            </div>
+            <div class="card">
+                <div class="icon-box">💰</div>
+                <h3>零成本部署</h3>
+                <p>完全免费托管发布，不用服务器、不用域名费，上线零开销</p >
             </div>
         </div>
+    </section>
 
-        <!-- 联系我们 -->
-        <div class="section">
-            <h2 class="section-title">联系我们</h2>
-            <div class="contact">
-                <p>电话：138 0000 0000</p>
-                <p>邮箱：contact@company.com</p>
-                <p>地址：XX市XX区XX大厦</p>
-            </div>
+    <!-- 关于区块 -->
+    <section id="about" style="background: rgba(15,15,28,0.5);">
+        <div class="section-title">
+            <h2>关于这套模板</h2>
+            <p>零基础也能快速上手部署上线</p >
         </div>
+        <div style="max-width:800px;margin:0 auto;text-align:center;">
+            <p style="color:#b4b4c8;font-size:18px;line-height:1.8;">
+                纯手写原生HTML+CSS代码，不依赖Vue/React等复杂框架，打开就能运行。
+                你只需要修改文字、替换图片、调整配色，10分钟就能改成完全属于你自己的专属网站。
+                上传到GitHub仓库，一键开启Pages，立刻拥有公开可访问的线上网址。
+            </p >
+        </div>
+    </section>
 
-        <footer>
-            © 2025 XX科技有限公司 版权所有
-        </footer>
-    </div>
+    <!-- 联系区块 -->
+    <section id="contact">
+        <div class="section-title">
+            <h2>开始搭建你的网站</h2>
+            <p>复制代码即可使用，自由修改无限复用</p >
+        </div>
+        <div style="text-align:center;">
+            <a href="#home" class="btn btn-primary" style="font-size:19px;padding:18px 50px;">立即使用模板</a >
+        </div>
+    </section>
 
+    <!-- 底部 -->
+    <footer>
+        <p>© 2026 StarWeb 高端网站模板 | GitHub Pages 免费部署</p >
+    </footer>
+
+    <!-- 简单JS增强滚动效果 -->
+    <script>
+        // 导航滚动变色
+        window.addEventListener('scroll', ()=>{
+            const nav = document.querySelector('nav');
+            if(window.scrollY > 80){
+                nav.style.background = 'rgba(5,5,8,0.95)';
+            }else{
+                nav.style.background = 'rgba(5,5,8,0.85)';
+            }
+        })
+    </script>
 </body>
 </html>
