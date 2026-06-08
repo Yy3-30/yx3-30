@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>企业名称 - 专业服务提供商</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            /* 紫色渐变背景，干净高级 */
+            background: linear-gradient(135deg, #7E57C2, #673AB7);
+            color: white;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .title {
+            font-size: 42px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .desc {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 50px;
+            opacity: 0.95;
+        }
+
+        .section {
+            margin: 60px 0;
+        }
+
+        .section-title {
+            font-size: 26px;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: "";
+            width: 60px;
+            height: 3px;
+            background: white;
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .services {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .service-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px 20px;
+            border-radius: 12px;
+            width: 280px;
+            backdrop-filter: blur(10px);
+        }
+
+        .service-item h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .contact {
+            font-size: 18px;
+            margin-top: 20px;
+        }
+
+        .contact p {
+            margin: 8px 0;
+        }
+
+        footer {
+            margin-top: 80px;
+            opacity: 0.8;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- 头部 -->
+        <h1 class="title">XX 科技有限公司</h1>
+        <p class="desc">
+            专注于为企业提供专业、高效、可靠的解决方案，
+            以创新技术与优质服务，助力企业快速发展。
+        </p>
+
+        <!-- 服务介绍 -->
+        <div class="section">
+            <h2 class="section-title">核心服务</h2>
+            <div class="services">
+                <div class="service-item">
+                    <h3>企业官网建设</h3>
+                    <p>定制化官网设计，简洁大气，适配多终端展示</p>
+                </div>
+                <div class="service-item">
+                    <h3>品牌宣传策划</h3>
+                    <p>专业品牌定位，提升企业形象与市场影响力</p>
+                </div>
+                <div class="service-item">
+                    <h3>技术咨询服务</h3>
+                    <p>一对一技术支持，解决企业各类技术难题</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 联系我们 -->
+        <div class="section">
+            <h2 class="section-title">联系我们</h2>
+            <div class="contact">
+                <p>电话：138 0000 0000</p>
+                <p>邮箱：contact@company.com</p>
+                <p>地址：XX市XX区XX大厦</p>
+            </div>
+        </div>
+
+        <footer>
+            © 2025 XX科技有限公司 版权所有
+        </footer>
+    </div>
+
+</body>
+</html>
