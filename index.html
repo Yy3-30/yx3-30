@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>闫旭+AI</title>
+    <title>个人主页 | 闫旭</title>
     <style>
         * {
             margin: 0;
@@ -11,7 +11,6 @@
             box-sizing: border-box;
             font-family: "Microsoft YaHei", sans-serif;
         }
-        /* 全局滚动平滑 */
         html {
             scroll-behavior: smooth;
         }
@@ -20,7 +19,6 @@
             color: #fff;
             overflow-x: hidden;
         }
-        /* 顶部大字标题 */
         .top-name {
             font-size: 90px;
             font-weight: 900;
@@ -32,7 +30,6 @@
             color: transparent;
             letter-spacing: 8px;
         }
-        /* 导航栏 */
         nav {
             position: fixed;
             width: 100%;
@@ -63,7 +60,6 @@
         .nav-links a:hover {
             color: #22d3ee;
         }
-        /* 首屏英雄区 */
         .hero {
             height: 100vh;
             display: flex;
@@ -119,7 +115,6 @@
             background: rgba(99,102,241,0.15);
             transform: translateY(-4px);
         }
-        /* 通用区块样式 */
         section {
             padding: 120px 8%;
         }
@@ -141,7 +136,6 @@
             max-width: 600px;
             margin: 0 auto;
         }
-        /* 卡片展示区 */
         .card-wrap {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -179,14 +173,39 @@
             justify-content: center;
             font-size: 24px;
         }
-        /* 底部 */
         footer {
             text-align: center;
             padding: 40px;
             border-top: 1px solid rgba(255,255,255,0.08);
             color: #777;
         }
-        /* 适配手机 */
+        /* 点赞按钮样式 */
+        .like-box{
+            margin:50px auto;
+            text-align:center;
+        }
+        #likeBtn{
+            font-size:22px;
+            padding:18px 60px;
+            border-radius:99px;
+            border:none;
+            background:linear-gradient(90deg,#a78bfa,#22d3ee);
+            color:#fff;
+            cursor:pointer;
+            transition:0.2s;
+        }
+        #likeBtn:active{
+            transform:scale(0.95);
+        }
+        .like-num{
+            font-size:32px;
+            margin-top:20px;
+            color:#22d3ee;
+        }
+        .tip{
+            color:#888;
+            margin-top:8px;
+        }
         @media (max-width:768px) {
             .nav-links {
                 display: none;
@@ -209,7 +228,6 @@
     </style>
 </head>
 <body>
-    <!-- 导航栏 -->
     <nav>
         <div class="logo">StarWeb</div>
         <div class="nav-links">
@@ -220,10 +238,8 @@
         </div>
     </nav>
 
-    <!-- 页面最顶部超大字体：我是闫旭 -->
     <div class="top-name">我是闫旭</div>
 
-    <!-- 首屏 -->
     <section class="hero" id="home">
         <h1>打造极致视觉体验<br>高端定制网站方案</h1>
         <p>前沿UI设计、流畅动画交互、全端自适应适配，一站式搭建属于你的顶级线上展示平台，稳定、高速、高颜值</p >
@@ -231,9 +247,14 @@
             <a href="#feature" class="btn btn-primary">查看功能</a >
             <a href="#contact" class="btn btn-outline">联系沟通</a >
         </div>
+        <!-- 点赞区域 -->
+        <div class="like-box">
+            <button id="likeBtn">👍 点一个赞</button>
+            <div class="like-num">点赞数：<span id="count">0</span></div>
+            <div class="tip">点赞上限600000000次</div>
+        </div>
     </section>
 
-    <!-- 优势卡片区 -->
     <section id="feature">
         <div class="section-title">
             <h2>核心优势</h2>
@@ -273,7 +294,6 @@
         </div>
     </section>
 
-    <!-- 关于区块 -->
     <section id="about" style="background: rgba(15,15,28,0.5);">
         <div class="section-title">
             <h2>关于这套模板</h2>
@@ -288,7 +308,6 @@
         </div>
     </section>
 
-    <!-- 联系区块 -->
     <section id="contact">
         <div class="section-title">
             <h2>开始搭建你的网站</h2>
@@ -299,14 +318,29 @@
         </div>
     </section>
 
-    <!-- 底部 -->
     <footer>
         <p>© 2026 StarWeb 高端网站模板 | GitHub Pages 免费部署</p >
     </footer>
 
-    <!-- 简单JS增强滚动效果 -->
     <script>
-        // 导航滚动变色
+        // 点赞逻辑 上限6亿
+        const MAX_LIKE = 600000000;
+        const btn = document.getElementById('likeBtn');
+        const countDom = document.getElementById('count');
+        // 读取本地存储数值
+        let likeNum = Number(localStorage.getItem('yanxuLike')) || 0;
+        countDom.innerText = likeNum.toLocaleString();
+
+        btn.onclick = function(){
+            if(likeNum >= MAX_LIKE){
+                alert('已达到最大点赞上限6亿次，无法继续点赞！');
+                return;
+            }
+            likeNum++;
+            localStorage.setItem('yanxuLike', likeNum);
+            countDom.innerText = likeNum.toLocaleString();
+        }
+        // 滚动导航变色
         window.addEventListener('scroll', ()=>{
             const nav = document.querySelector('nav');
             if(window.scrollY > 80){
